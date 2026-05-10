@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>漢字クイズ - Kanji Quiz</title>
+    <link rel="stylesheet" href="styles.css?v=26">
+</head>
+<body>
+    <div class="container">
+        <!-- Grade Selection Screen -->
+        <div id="grade-selection" class="screen active">
+            <div class="header">
+                <h1>📚 漢字クイズ</h1>
+                <p class="subtitle" data-i18n="subtitle">Select a grade to start learning kanji!</p>
+
+                <!-- Language Selector -->
+                <div class="language-selector">
+                    <select id="language-select" class="language-dropdown">
+                        <option value="en">🇬🇧 English</option>
+                        <option value="ja">🇯🇵 日本語</option>
+                    </select>
+                </div>
+
+                <!-- Theme Selector -->
+                <div class="theme-selector">
+                    <button class="theme-btn active" data-theme="cloud" title="Cloud Theme">
+                        ☁️ <span data-i18n="Clouds">Clouds</span>
+                    </button>
+                    <button class="theme-btn" data-theme="sea" title="Sea Theme">
+                        🌊 <span data-i18n="Ocean">Ocean</span>
+                    </button>
+                    <button class="theme-btn" data-theme="forest" title="Forest Theme">
+                        🌲 <span data-i18n="Forest">Forest</span>
+                    </button>
+                </div>
+            </div>
+            <div class="grade-grid" id="grade-grid">
+                <!-- Grades will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <button id="back-btn" class="back-button" data-i18n="back">← Back</button>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <span id="progress-text" class="progress-text">0/0</span>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div class="question-card">
+                    <div class="question-info">
+                        <div class="question-number" id="question-number" data-i18n-key="question">Question 1</div>
+                        <div class="reading-display" id="reading-display">やま</div>
+                        <div class="onyomi-display" id="onyomi-display"></div>
+                        <div class="meaning-display" id="meaning-display">mountain</div>
+                    </div>
+                    <div class="options-grid" id="options-grid">
+                        <!-- Options will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-card">
+                <h2 data-i18n="quizComplete">🎉 Quiz Complete!</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="final-score">0</span>
+                        <span class="score-total">/ <span id="total-questions">0</span></span>
+                    </div>
+                </div>
+                <div class="percentage-display" id="percentage-display">0%</div>
+                <div class="results-actions">
+                    <button id="retry-btn" class="btn-primary" data-i18n="tryAgain">Try Again</button>
+                    <button id="home-btn" class="btn-secondary" data-i18n="backToGrades">Back to Grades</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js?v=26"></script>
+    <script src="app.js?v=26"></script>
+</body>
+</html>
